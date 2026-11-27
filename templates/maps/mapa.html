@@ -3,15 +3,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CityManager · Centro de Mando Electoral Naucalpan</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}" />
+    <link href="{% static 'vendor/montserrat/montserrat.css' %}" rel="stylesheet">
+    <script defer src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/mapa.css' %}?v=13.0">
+    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=1">
 </head>
 <body>
 
@@ -32,7 +31,7 @@
             <div class="panel-header">
                 <h2>Escucha <span class="acento">Social</span></h2>
                 <button type="button" id="btn-principales-hallazgos" class="btn-hallazgos" onclick="abrirModalHallazgos()">
-                    ✨ Principales Hallazgos
+                    Principales Hallazgos
                 </button>
             </div>
 
@@ -176,7 +175,7 @@
                 <!-- Sub-vista 2: Cargar Excel desde el cuadrante -->
                 <div id="vista-promovidos-excel" class="drop-zone-quadrant" style="display: none;" onclick="document.getElementById('file-promovidos-global').click()">
                     <div class="drop-zone-inner">
-                        <span style="font-size: 22px;">📄</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg>
                         <b>Cargar archivo Excel de Promovidos</b>
                         <small>Haz clic aquí para seleccionar tu archivo .xlsx o .xls</small>
                     </div>
@@ -190,7 +189,7 @@
         <div class="sidebar-brand">
             <div class="marca-dot"></div>
             <div>
-                <h1 class="sidebar-titulo">Naucalpan de Juárez</h1>
+                <span class="brand-eyebrow">City E · Inteligencia territorial</span><h1 class="sidebar-titulo">Naucalpan de Juárez</h1>
                 <p class="sidebar-subtitulo">Elías Rescala · Resultados globales</p>
             </div>
         </div>
@@ -271,16 +270,16 @@
                 <button type="button" id="btn-limpiar-filtro-mapa" style="display: none; background: none; border: none; color: var(--pri-green); font-size: 10px; font-weight: 800; cursor: pointer; text-decoration: underline; padding: 0;">Limpiar</button>
             </div>
             <div class="leyenda-item" data-opacidad="0.95" title="Click para filtrar">
-                <div class="color-box" style="background: linear-gradient(to right, #E11020 50%, #96292d 50%); opacity: 0.95;"></div> 75% a 100% (Súper intenso)
+                <div class="color-box" style="background: linear-gradient(to right, #15803D 50%, #881337 50%); opacity: 0.95;"></div> 75% a 100% (Súper intenso)
             </div>
             <div class="leyenda-item" data-opacidad="0.75" title="Click para filtrar">
-                <div class="color-box" style="background: linear-gradient(to right, #E11020 50%, #96292d 50%); opacity: 0.75;"></div> 50% a 75% (Muy intenso)
+                <div class="color-box" style="background: linear-gradient(to right, #15803D 50%, #881337 50%); opacity: 0.75;"></div> 50% a 75% (Muy intenso)
             </div>
             <div class="leyenda-item" data-opacidad="0.55" title="Click para filtrar">
-                <div class="color-box" style="background: linear-gradient(to right, #E11020 50%, #96292d 50%); opacity: 0.55;"></div> 25% a 50% (Intenso)
+                <div class="color-box" style="background: linear-gradient(to right, #15803D 50%, #881337 50%); opacity: 0.55;"></div> 25% a 50% (Intenso)
             </div>
             <div class="leyenda-item" data-opacidad="0.35" title="Click para filtrar">
-                <div class="color-box" style="background: linear-gradient(to right, #E11020 50%, #96292d 50%); opacity: 0.35;"></div> 10% a 25% (Tenue)
+                <div class="color-box" style="background: linear-gradient(to right, #15803D 50%, #881337 50%); opacity: 0.35;"></div> 10% a 25% (Tenue)
             </div>
         </div>
 
@@ -292,7 +291,7 @@
         <div class="modal-content" style="max-width: 1120px; height: 88vh; display: flex; flex-direction: column;">
             <span class="close-modal" onclick="cerrarModalHallazgos()" role="button" aria-label="Cerrar">&times;</span>
             <h2 class="modal-titulo" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-                <span style="color: #E11020;">●</span> Principales Hallazgos · Escucha Social
+                <span style="color: var(--navy-primary);">●</span> Principales Hallazgos · Escucha Social
             </h2>
             <div class="visor-hallazgos-wrap">
                <iframe id="visor-archivo-hallazgos" src="{% static 'data/principales_hallazgos.pdf' %}#toolbar=0&navpanes=0&view=FitH" title="Principales Hallazgos"></iframe>
@@ -384,7 +383,7 @@
             <!-- Pestaña 3: Subir Excel -->
             <div id="vista-modal-prom-excel" style="display: none;">
                 <div class="drop-zone-modal" onclick="document.getElementById('file-promovidos-global').click()">
-                    <div style="font-size: 38px; margin-bottom: 10px;">📊</div>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg>
                     <h3 style="color: var(--ink); font-size: 16px; margin-bottom: 6px;">Selecciona tu archivo Excel de Promovidos</h3>
                     <p style="color: var(--c-muted); font-size: 12.5px; margin-bottom: 16px;">El sistema leerá la pestaña <b>Registro</b> e importará automáticamente todos los promovidos.</p>
                     <button type="button" class="btn-proyeccion" style="padding: 10px 24px; font-size: 12.5px;">Buscar archivo .xlsx en mi equipo</button>
@@ -424,7 +423,7 @@
                             <tr>
                                 <th>Fecha</th><th>Casa</th>
                                 <th style="color: #1b538a;">PAN</th>
-                                <th style="color: #E11020;">PRI</th>
+                                <th style="color: var(--navy-primary);">PRI</th>
                                 <th style="color: #deb818;">PRD</th>
                                 <th style="color: #38a838;">PVEM</th>
                                 <th style="color: #b8252d;">PT</th>
@@ -468,7 +467,8 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="{% static 'js/mapa.js' %}?v=13.0"></script>
+    <script defer src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+    <script defer src="{% static 'js/mapa.js' %}?v=neutral-1"></script>
+    <script defer src="{% static 'js/institucional.js' %}?v=1"></script>
 </body>
 </html>

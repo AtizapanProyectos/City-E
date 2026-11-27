@@ -3,11 +3,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Acceso · Centro de Mando Electoral Naucalpan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="{% static 'vendor/montserrat/montserrat.css' %}" rel="stylesheet">
     
     <style>
         :root {
@@ -220,8 +218,9 @@
         .footer-item { display: flex; align-items: center; gap: 5px; }
         .footer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pri-red); box-shadow: 0 0 6px var(--pri-red); }
     </style>
+    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=1">
 </head>
-<body>
+<body class="login-page">
 
     <div class="electoral-grid-bg"></div>
     <div class="blob blob-1"></div>
@@ -249,7 +248,7 @@
 
             {% if error %}
             <div class="error-alert" role="alert">
-                <span>⚠️ {{ error }}</span>
+                <span>{{ error }}</span>
             </div>
             {% endif %}
 

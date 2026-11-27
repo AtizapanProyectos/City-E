@@ -6,14 +6,14 @@ function csrfFetch(url, options = {}) {
     return fetch(url, { ...options, headers, mode: 'same-origin', credentials: 'same-origin' });
 }
 
-const colorBorde = "#00552B";
-const colorFondo = "#E11020";
-const colorHover = "#B00A16"; 
+const colorBorde = "#0B192C";
+const colorFondo = "#1E293B";
+const colorHover = "#C5A059";
 const coloresPartidos = { 
-    'PAN': '#1b538a', 'PRI': '#E11020', 'PRD': '#deb818', 'PVEM': '#38a838', 
-    'PT': '#b8252d', 'MC': '#d16424', 'MORENA': '#96292d', 'NAEM': '#1c9695' 
+    'PAN': '#1D4ED8', 'PRI': '#15803D', 'PRD': '#CA8A04', 'PVEM': '#4D7C0F',
+    'PT': '#B91C1C', 'MC': '#EA580C', 'MORENA': '#881337', 'NAEM': '#0891B2'
 };
-const colorOro = '#d9ab16';
+const colorOro = '#C5A059';
 
 let map;
 let capasSecciones = {}, capaGlobalMunicipio = null, capaResaltadaActual = null; 
@@ -327,7 +327,7 @@ function colorearMapaGlobal() {
                 }
             } else {
                 if (capaResaltadaActual !== layer) {
-                    layer.setStyle({ fillColor: baseColor, fillOpacity: opacidad, weight: 1.5, color: '#00552B' });
+                    layer.setStyle({ fillColor: baseColor, fillOpacity: opacidad, weight: 1.5, color: '#0B192C' });
                 }
             }
         } else {
@@ -340,7 +340,7 @@ function colorearMapaGlobal() {
                 }
             } else {
                 if (capaResaltadaActual !== layer) {
-                    layer.setStyle({ fillColor: colorFondo, fillOpacity: 0.45, weight: 1.5, color: '#00552B' });
+                    layer.setStyle({ fillColor: colorFondo, fillOpacity: 0.45, weight: 1.5, color: '#0B192C' });
                 }
             }
         }
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnProy.addEventListener('click', function() {
             modoProyeccion = !modoProyeccion;
             this.innerText = modoProyeccion ? "Ver resultados reales" : "Ver proyección";
-            this.style.background = modoProyeccion ? "#00552B" : "linear-gradient(135deg, #E11020, #B00A16)";
+            this.style.background = modoProyeccion ? "#334155" : "#0B192C";
             renderizarPestana();
             colorearMapaGlobal();
         });
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnProyGlobal.addEventListener('click', function() {
             modoProyeccionGlobal = !modoProyeccionGlobal;
             this.innerText = modoProyeccionGlobal ? "Ver resultados reales" : "Ver proyección";
-            this.style.background = modoProyeccionGlobal ? "#00552B" : "linear-gradient(135deg, #E11020, #B00A16)";
+            this.style.background = modoProyeccionGlobal ? "#334155" : "#0B192C";
             renderizarPestanaGlobal();
             colorearMapaGlobal(); 
         });
@@ -439,17 +439,17 @@ function dispararRecalculoProyeccion() {
 
 function crearGradienteInstitucionalVertical(ctx) {
     const gradiente = ctx.createLinearGradient(0, 250, 0, 0);
-    gradiente.addColorStop(0, '#B00A16'); 
-    gradiente.addColorStop(0.5, '#E11020'); 
-    gradiente.addColorStop(1, '#ff4d5a');    
+    gradiente.addColorStop(0, '#15803D');
+    gradiente.addColorStop(0.5, '#15803D');
+    gradiente.addColorStop(1, '#15803D');
     return gradiente;
 }
 
 function crearGradienteInstitucionalHorizontal(ctx) {
     const gradiente = ctx.createLinearGradient(0, 0, 300, 0);
-    gradiente.addColorStop(0, '#B00A16'); 
-    gradiente.addColorStop(0.5, '#E11020'); 
-    gradiente.addColorStop(1, '#ff4d5a');    
+    gradiente.addColorStop(0, '#15803D');
+    gradiente.addColorStop(0.5, '#15803D');
+    gradiente.addColorStop(1, '#15803D');
     return gradiente;
 }
 
@@ -471,7 +471,7 @@ function inicializarMapa() {
         .then(data => {
             L.geoJSON(data, { 
                 renderer: rendererFondo, 
-                style: { color: '#00552B', weight: 3.5, fillColor: colorFondo, fillOpacity: 0.12 }, 
+                style: { color: '#0B192C', weight: 3.5, fillColor: colorFondo, fillOpacity: 0.12 },
                 interactive: false 
             }).addTo(map);
         })
@@ -482,13 +482,13 @@ function inicializarMapa() {
         .then(data => {
             L.geoJSON(data, {
                 renderer: rendererFondo,
-                style: { color: '#00552B', weight: 2.2, opacity: 0.85, fillColor: '#f5f6f7', fillOpacity: 0.25 },
+                style: { color: '#0B192C', weight: 2.2, opacity: 0.85, fillColor: '#f5f6f7', fillOpacity: 0.25 },
                 interactive: false
             }).addTo(map);
 
             capaGlobalMunicipio = L.geoJSON(data, {
                 renderer: rendererSecciones, 
-                style: { color: '#00552B', weight: 1.5, fillColor: colorFondo, fillOpacity: 0.45 },
+                style: { color: '#0B192C', weight: 1.5, fillColor: colorFondo, fillOpacity: 0.45 },
                 onEachFeature: function (feature, layer) {
                     var numSeccion = feature.properties.SECCION || feature.properties.seccion || feature.properties.Seccion; 
                     
@@ -502,7 +502,7 @@ function inicializarMapa() {
                     
                     layer.on('mouseover', function () { 
                         if (capaResaltadaActual !== layer) {
-                            this.setStyle({ fillColor: colorHover, fillOpacity: 0.75, weight: 2.5, color: '#00552B' }); 
+                            this.setStyle({ fillColor: colorHover, fillOpacity: 0.75, weight: 2.5, color: '#0B192C' });
                         }
                     });
                     
@@ -514,7 +514,7 @@ function inicializarMapa() {
                             if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
                                 this.setStyle({ fillColor: '#e2e8f0', fillOpacity: 0.28, weight: 1.2, color: '#64748b' });
                             } else {
-                                this.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1.5, color: '#00552B' }); 
+                                this.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1.5, color: '#0B192C' });
                             }
                         }
                     });
@@ -524,8 +524,8 @@ function inicializarMapa() {
             }).addTo(map);
             
             var limites = capaGlobalMunicipio.getBounds(); 
-            map.fitBounds(limites);
-            setTimeout(() => { map.setZoom(13); map.setMinZoom(12); map.setMaxBounds(limites.pad(0.3)); }, 100);
+            institutionalMunicipalBounds = limites;
+            moveInstitutionalMap(limites);
             
             isGeoJsonLoaded = true;
             colorearMapaGlobal(); 
@@ -563,7 +563,7 @@ function inicializarMapa() {
             if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
                  capaResaltadaActual.setStyle({ fillColor: '#ffffff', fillOpacity: 0.2, weight: 1, color: '#cbd5e1' });
             } else {
-                 capaResaltadaActual.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#00552B' }); 
+                 capaResaltadaActual.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#0B192C' });
             }
             capaResaltadaActual = null; 
         }
@@ -574,10 +574,8 @@ function inicializarMapa() {
         colorearMapaGlobal();
         
         setTimeout(() => { 
-            map.invalidateSize(); 
             if (capaGlobalMunicipio) { 
-                map.flyToBounds(capaGlobalMunicipio.getBounds(), { duration: 1.2 }); 
-                setTimeout(() => { map.setZoom(13); }, 1200); 
+                moveInstitutionalMap(capaGlobalMunicipio.getBounds());
             } 
         }, 500);
     });
@@ -596,7 +594,7 @@ function abrirDashboardElectoral(seccion, capa) {
         if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
              capaResaltadaActual.setStyle({ fillColor: '#ffffff', fillOpacity: 0.2, weight: 1, color: '#cbd5e1' });
         } else {
-             capaResaltadaActual.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#00552B' });
+             capaResaltadaActual.setStyle({ fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#0B192C' });
         }
     }
     
@@ -612,8 +610,7 @@ function abrirDashboardElectoral(seccion, capa) {
     document.getElementById('ui-seccion-id').innerText = seccion;
 
     setTimeout(() => { 
-        map.invalidateSize({ animate: true }); 
-        map.flyToBounds(capa.getBounds(), { maxZoom: 16, duration: 0.8, padding: [10, 10] }); 
+        moveInstitutionalMap(capa.getBounds(), { maxZoom: 16, padding: [10, 10] });
     }, 400);
 
     fetch(`/api/seccion/${seccion}/?factor_escucha=${factorSentimientoGlobal}`)
@@ -625,7 +622,7 @@ function abrirDashboardElectoral(seccion, capa) {
             const btnProy = document.getElementById('btn-toggle-proyeccion');
             if(btnProy) { 
                 btnProy.innerText = "Ver proyección"; 
-                btnProy.style.background = "linear-gradient(135deg, #E11020, #B00A16)"; 
+                btnProy.style.background = "#0B192C";
             }
             
             seccionActivaFiltro = seccion;
@@ -694,7 +691,7 @@ function renderizarPestana() {
             modoProyeccion = false; 
             if(btnProy) { 
                 btnProy.innerText = "Ver proyección"; 
-                btnProy.style.background = "linear-gradient(135deg, #E11020, #B00A16)"; 
+                btnProy.style.background = "#0B192C";
             } 
         }
     } else { 
@@ -727,9 +724,9 @@ function renderizarPestana() {
     const elGanador = document.getElementById('stat-ganador');
     const prefijo = modoProyeccion ? "Proyectado: " : "Ganador: ";
     if (fuenteDatos.ganador === 'PRI') { 
-        elGanador.innerHTML = `<span class="texto-gradiente">🏆 ${prefijo}PRI</span>`; 
+        elGanador.innerHTML = `<span class="texto-gradiente">${prefijo}PRI</span>`;
     } else { 
-        elGanador.innerHTML = `<span style="color: #1e293b;">🏆 ${prefijo}${fuenteDatos.ganador}</span>`; 
+        elGanador.innerHTML = `<span style="color: #1e293b;">${prefijo}${fuenteDatos.ganador}</span>`;
     }
     destellar(elGanador);
 
@@ -834,7 +831,7 @@ function renderizarPestanaGlobal() {
             modoProyeccionGlobal = false; 
             if(btnProyG) { 
                 btnProyG.innerText = "Ver proyección"; 
-                btnProyG.style.background = "linear-gradient(135deg, #E11020, #B00A16)"; 
+                btnProyG.style.background = "#0B192C";
             } 
         }
     } else { 
@@ -868,9 +865,9 @@ function renderizarPestanaGlobal() {
     const prefijoG = modoProyeccionGlobal ? "Proyectado: " : "Ganador: ";
     
     if (fuenteDatos.ganador === 'PRI') { 
-        elGanadorGlobal.innerHTML = `<span class="texto-gradiente">🏆 ${prefijoG}PRI</span>`; 
+        elGanadorGlobal.innerHTML = `<span class="texto-gradiente">${prefijoG}PRI</span>`;
     } else { 
-        elGanadorGlobal.innerHTML = `<span style="color: #1e293b;">🏆 ${prefijoG}${fuenteDatos.ganador}</span>`; 
+        elGanadorGlobal.innerHTML = `<span style="color: #1e293b;">${prefijoG}${fuenteDatos.ganador}</span>`;
     }
     destellar(elGanadorGlobal);
 
@@ -952,7 +949,7 @@ function cargarTablaPromovidos() {
             }
             
             lista.forEach(p => {
-                const colorEstatus = p.estatus === 'Confirmado' ? '#00552B' : (p.estatus === 'Inalcanzable' ? '#E11020' : '#555555');
+                const colorEstatus = p.estatus === 'Confirmado' ? '#16A34A' : (p.estatus === 'Inalcanzable' ? '#DC2626' : '#555555');
                 tbodyMini.innerHTML += `<tr><td><b>${p.nombre}</b></td><td>${p.seccion || '-'}</td><td style="color: ${colorEstatus}; font-weight:bold;">${p.estatus || '-'}</td></tr>`;
                 tbodyModal.innerHTML += `<tr><td><b>${p.nombre}</b></td><td>${p.telefono || '-'}</td><td>${p.direccion || '-'}</td><td>${p.seccion || '-'}</td><td>${p.medio || '-'}</td><td>${p.fecha || '-'}</td><td style="color: ${colorEstatus}; font-weight:bold;">${p.estatus || '-'}</td></tr>`;
             });
@@ -1270,8 +1267,8 @@ function renderizarVistaDual() {
             textoCentral: { 
                 display: true, value: pctDominante + '%', 
                 label: esPositivo ? 'POS' : 'NEG', 
-                color: esPositivo ? '#00552B' : '#E11020', 
-                labelColor: esPositivo ? '#00552B' : '#E11020', 
+                color: esPositivo ? '#16A34A' : '#DC2626',
+                labelColor: esPositivo ? '#16A34A' : '#DC2626',
                 tamValor: 18 
             } 
         },
@@ -1288,7 +1285,7 @@ function renderizarVistaDual() {
                 labels: ['Positivos', 'Negativos', 'Neutras'], 
                 datasets: [{ 
                     data: [datos.pos, datos.neg, datos.neu], 
-                    backgroundColor: ['#00552B', '#E11020', '#e5e7eb'], 
+                    backgroundColor: ['#16A34A', '#DC2626', '#e5e7eb'],
                     borderWidth: 2.5, 
                     borderColor: '#fff' 
                 }] 
@@ -1328,7 +1325,7 @@ function renderizarVistaComparativa(metrica) {
     
     const grad1 = ctx.createLinearGradient(0, 0, 300, 0); 
     grad1.addColorStop(0, '#B00A16'); 
-    grad1.addColorStop(1, '#E11020');
+    grad1.addColorStop(1, '#15803D');
     
     const grad2 = ctx.createLinearGradient(0, 0, 300, 0); 
     grad2.addColorStop(0, '#00381C'); 
@@ -1338,7 +1335,7 @@ function renderizarVistaComparativa(metrica) {
     grad3.addColorStop(0, '#333333'); 
     grad3.addColorStop(1, '#555555');
 
-    document.getElementById('dot-cand1').style.background = '#E11020';
+    document.getElementById('dot-cand1').style.background = '#15803D';
     document.getElementById('dot-cand2').style.background = '#00552B';
     document.getElementById('dot-cand3').style.background = '#555555';
     
@@ -1435,7 +1432,7 @@ function cargarHistorialEncuestas() {
             
             historialEncuestasCache.forEach((e, idx) => {
                 const fila = document.createElement('tr');
-                fila.innerHTML = `<td>${e.fecha}</td><td><b>${e.casa}</b></td><td style="color:#1b538a; font-weight:bold;">${e.pan}%</td><td style="color:#E11020; font-weight:bold;">${e.pri}%</td><td style="color:#deb818;">${e.prd}%</td><td style="color:#38a838;">${e.pvem}%</td><td style="color:#b8252d;">${e.pt}%</td><td style="color:#d16424;">${e.mc}%</td><td style="color:#96292d; font-weight:bold;">${e.morena}%</td><td style="color:#1c9695;">${e.naem}%</td><td style="color:#94a3b8;">${e.indecisos}%</td><td style="text-align:center;"><button class="btn-editar-encuesta" data-idx="${idx}" title="Editar" style="background:none; border:none; cursor:pointer; font-size:13px; color:#00552B; font-weight:bold;">Editar</button><button class="btn-eliminar-encuesta" data-id="${e.id}" title="Eliminar" style="background:none; border:none; cursor:pointer; font-size:13px; color:#E11020; font-weight:bold; margin-left:10px;">Eliminar</button></td>`;
+                fila.innerHTML = `<td>${e.fecha}</td><td><b>${e.casa}</b></td><td style="color:#1D4ED8; font-weight:bold;">${e.pan}%</td><td style="color:#15803D; font-weight:bold;">${e.pri}%</td><td style="color:#CA8A04;">${e.prd}%</td><td style="color:#4D7C0F;">${e.pvem}%</td><td style="color:#B91C1C;">${e.pt}%</td><td style="color:#EA580C;">${e.mc}%</td><td style="color:#881337; font-weight:bold;">${e.morena}%</td><td style="color:#0891B2;">${e.naem}%</td><td style="color:#94a3b8;">${e.indecisos}%</td><td style="text-align:center;"><button class="btn-editar-encuesta" data-idx="${idx}" title="Editar" style="background:none; border:none; cursor:pointer; font-size:13px; color:#00552B; font-weight:bold;">Editar</button><button class="btn-eliminar-encuesta" data-id="${e.id}" title="Eliminar" style="background:none; border:none; cursor:pointer; font-size:13px; color:#15803D; font-weight:bold; margin-left:10px;">Eliminar</button></td>`;
                 tbody.appendChild(fila);
             });
             
@@ -1449,7 +1446,7 @@ function cargarHistorialEncuestas() {
         })
         .catch(err => { 
             console.error(err); 
-            tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:18px; color:#E11020;">No se pudo cargar el historial. Revisa la consola (F12) para más detalle.</td></tr>`; 
+            tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:18px; color:#15803D;">No se pudo cargar el historial. Revisa la consola (F12) para más detalle.</td></tr>`;
         });
 }
 
@@ -1518,7 +1515,7 @@ document.getElementById('form-encuesta').addEventListener('input', function() {
     
     let elTotal = document.getElementById('total-encuesta'); 
     elTotal.innerText = `Total: ${total.toFixed(1)}%`; 
-    elTotal.style.color = (Math.abs(total - 100.0) < 0.05) ? '#00552B' : '#E11020';
+    elTotal.style.color = (Math.abs(total - 100.0) < 0.05) ? '#00552B' : '#15803D';
 });
 
 window.guardarNuevaEncuesta = function() {
@@ -1624,7 +1621,7 @@ function cargarGraficaPromedio() {
             const { partidosOrd, votosOrd } = ordenarPorVotos(partidosBase, valoresBase);
             const colores = partidosOrd.map(p => { 
                 if (p === 'Indecisos') return '#94a3b8'; 
-                if (p === 'PRI') return '#E11020'; 
+                if (p === 'PRI') return '#15803D';
                 return coloresPartidos[p] ? coloresPartidos[p] : '#888888'; 
             });
             
