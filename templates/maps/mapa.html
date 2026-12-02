@@ -10,7 +10,7 @@
     <link href="{% static 'vendor/montserrat/montserrat.css' %}" rel="stylesheet">
     <script defer src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
     <link rel="stylesheet" href="{% static 'css/mapa.css' %}?v=13.0">
-    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=hallazgos-2">
 </head>
 <body>
 
@@ -287,14 +287,14 @@
     </div>
 
     <!-- ============ MODAL · PRINCIPALES HALLAZGOS (HTML) ============ -->
-    <div id="modal-hallazgos" class="modal-overlay">
-        <div class="modal-content" style="max-width: 1120px; height: 88vh; display: flex; flex-direction: column;">
-            <span class="close-modal" onclick="cerrarModalHallazgos()" role="button" aria-label="Cerrar">&times;</span>
-            <h2 class="modal-titulo" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-                <span style="color: var(--navy-primary);">●</span> Principales Hallazgos · Escucha Social
-            </h2>
+    <div id="modal-hallazgos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-hallazgos">
+        <div class="modal-content hallazgos-dialog">
+            <header class="hallazgos-toolbar">
+                <h2 id="titulo-hallazgos" class="modal-titulo">Principales Hallazgos · Escucha Social</h2>
+                <button type="button" class="close-modal" onclick="cerrarModalHallazgos()" aria-label="Cerrar hallazgos">&times;</button>
+            </header>
             <div class="visor-hallazgos-wrap">
-               <iframe id="visor-archivo-hallazgos" src="{% static 'data/principales_hallazgos.html' %}" title="Principales Hallazgos" sandbox="" referrerpolicy="no-referrer" loading="lazy"></iframe>
+               <iframe id="visor-archivo-hallazgos" src="{% static 'data/principales_hallazgos.html' %}?v=lectura-2" title="Principales Hallazgos" sandbox="" referrerpolicy="no-referrer" loading="lazy"></iframe>
             </div>
         </div>
     </div>
