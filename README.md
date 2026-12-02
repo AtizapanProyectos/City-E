@@ -10,4 +10,6 @@ El tema está en `static/css/institucional.css`; la navegación adaptable y el a
 
 ## Despliegue
 
+El botón Principales Hallazgos abre `static/data/principales_hallazgos.html`. Para actualizar el reporte, reemplazar ese archivo conservando el nombre y publicar el cambio. El HTML se muestra aislado en un iframe sin ejecutar scripts; puede incluir estilos y gráficos SVG. Los datos cargados de escucha social siguen guardándose aparte en el volumen.
+
 Consultar [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md). Se conserva el arranque con Procfile y la configuración de Railway existente, sin Docker. Las pruebas visuales deben usar una copia de SQLite en otro `DATA_DIR` para no alterar los registros originales.

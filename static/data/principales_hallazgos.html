@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte Político — Elías Rescala Jiménez</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --navy: #0F172A;
+      --navy-light: #1E293B;
+      --crimson: #991B1B;
+      --crimson-soft: #FEF2F2;
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --slate: #475569;
+      --muted: #94A3B8;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E2E8F0;
+      color: var(--navy);
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ENCABEZADO CON FORMAS GEOMÉTRICAS */
+    .header {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 48px 52px 44px;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(153, 27, 27, 0.28);
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      right: 110px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      background: rgba(153, 27, 27, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 700;
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-subtitle {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #CBD5E1;
+      font-weight: 300;
+      position: relative;
+      z-index: 2;
+    }
+
+    .accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson) 0%, #DC2626 45%, #E2E8F0 100%);
+    }
+
+    .content {
+      padding: 40px 52px 52px;
+    }
+
+    /* TARJETAS KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .kpi-card::top {
+      content: "";
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 6px 0 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .kpi-card.positive {
+      border-top: 3px solid var(--emerald);
+    }
+
+    .kpi-card.neutral {
+      border-top: 3px solid var(--navy);
+    }
+
+    .kpi-card.negative {
+      border-top: 3px solid var(--crimson);
+    }
+
+    /* TÍTULOS DE SECCIÓN */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0 20px;
+    }
+
+    .section-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    /* GRID DE HALLAZGOS */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .finding-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+
+    .finding-card.highlight {
+      border-left-color: var(--crimson);
+      background: #FFFDFD;
+    }
+
+    .finding-card.positive-card {
+      border-left-color: var(--emerald);
+    }
+
+    .finding-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .finding-card p {
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .ref {
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    /* CONTENEDORES DE GRÁFICAS NATIVAS */
+    .chart-card {
+      margin: 28px 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 11.5px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* TENDENCIAS */
+    .trend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trend-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--bg);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .trend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .trend-item p {
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .trend-item strong {
+      color: var(--navy);
+    }
+
+    /* CONTENEDORES DE GRÁFICAS */
+    .chart-box {
+      margin: 28px 0;
+      background: var(--bg);
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .chart-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .chart-caption {
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+/*GRAFICA 2 DE SENTIMINETO POSITIVO Y NEGATIVO */
+
+<title> Sentimiento — Positivo y Negativo </title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFFFFF;
+      color: #1F2937;
+      padding: 24px;
+    }
+
+    .sentiment-panel {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #FFFFFF;
+    }
+
+    .sentiment-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .chart-block {
+      margin-bottom: 32px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding-left: 34px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1F2937;
+    }
+
+    .legend-line {
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-line.positive {
+      background: #147D4B;
+    }
+
+    .legend-line.negative {
+      background: #9E3333;
+    }
+
+    /* TENDENCIAS */
+    .trend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trend-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--bg);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .trend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .trend-item p {
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .trend-item strong {
+      color: var(--navy);
+    }
+
+    /* TABLA SHARE OF VOICE */
+    .sov-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-size: 13.5px;
+    }
+
+    .sov-table th {
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sov-table th:first-child { border-radius: 8px 0 0 0; }
+    .sov-table th:last-child { border-radius: 0 8px 0 0; }
+
+    .sov-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+    }
+
+    .sov-table tr:nth-child(even) td {
+      background: var(--bg);
+    }
+
+    .bar-wrap {
+      background: #E2E8F0;
+      border-radius: 999px;
+      height: 8px;
+      width: 120px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--crimson);
+      border-radius: 999px;
+    }
+
+    .footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 20px 52px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body { background: var(--white); padding: 0; }
+      .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+      .finding-card, .chart-box, .trend-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <!-- ENCABEZADO -->
+    <header class="header">
+      <div class="tag">Reporte de Monitoreo Ecosistema Digital</div>
+      <h1>Elías Rescala Jiménez</h1>
+      <p class="header-subtitle">Entre la defensa del patrimonio vecinal, el presupuesto electoral y su posible candidatura en Huixquilucan</p>
+    </header>
+    <div class="accent-bar"></div>
+
+    <main class="content">
+      <!-- MÉTRICAS CLAVE -->
+      <section class="kpi-grid">
+        <div class="kpi-card neutral">
+          <div class="kpi-label">Menciones Totales</div>
+          <div class="kpi-value">29</div>
+          <div class="kpi-sub">Pico: 25 nov (9)</div>
+        </div>
+        <div class="kpi-card neutral">
+          <div class="kpi-label">Alcance Acumulado</div>
+          <div class="kpi-value">52k</div>
+          <div class="kpi-sub">Pico: 16.7k impactos</div>
+        </div>
+        <div class="kpi-card positive">
+          <div class="kpi-label">Sentimiento Positivo</div>
+          <div class="kpi-value">28%</div>
+          <div class="kpi-sub">8 menciones · 65% neutral</div>
+        </div>
+        <div class="kpi-card negative">
+          <div class="kpi-label">Sentimiento Negativo</div>
+          <div class="kpi-value">7%</div>
+          <div class="kpi-sub">Solo 2 menciones</div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1: OBSERVACIONES -->
+      <div class="section-title">
+        <div class="section-num">01</div>
+        <h2>Observaciones y Ejes Temáticos</h2>
+      </div>
+
+      <section class="findings-grid">
+        <article class="finding-card">
+          <h3>Defensa del patrimonio vecinal en Naucalpan</h3>
+          <p>Lideró el exhorto contra el cobro por valor comercial en el programa metropolitano de la Sedatu, argumentando riesgo al patrimonio vecinal <a class="ref" href="#ref1">[1]</a><a class="ref" href="#ref2">[2]</a>. Pese a una mención negativa de <em>DigitalmexPerio</em> en X sobre el rechazo vecinal al predial <a class="ref" href="#ref3">[3]</a>, el posterior retiro de las medidas por parte de la Sedatu capitalizó un resultado favorable para su gestión.</p>
+        </article>
+
+        <article class="finding-card highlight">
+          <h3>Alarma legislativa por recorte al IEEM</h3>
+          <p>Advirtió que la asignación aprobada al IEEM rumbo a 2027 fue significativamente menor a los más de 3,900 mdp proyectados <a class="ref" href="#ref2">[2]</a>. Calificó la reducción como <em>"completamente ilógica"</em> y alertó sobre un posible debilitamiento operativo al árbitro electoral <a class="ref" href="#ref4">[4]</a><a class="ref" href="#ref5">[5]</a>, posicionándose como defensor institucional frente al gobierno estatal.</p>
+        </article>
+
+        <article class="finding-card">
+          <h3>Posible candidatura en Huixquilucan</h3>
+          <p>Múltiples fuentes lo perfilaron como posible competidor de su propio partido por la Presidencia Municipal de Huixquilucan <a class="ref" href="#ref6">[6]</a><a class="ref" href="#ref7">[7]</a>. La difusión por <em>Observatorio Legislativo</em> (50.6k seguidores en Facebook) y <em>LegislativoMx_O</em> en X le otorgó amplia exposición y abrió posibles tensiones internas en el PRI.</p>
+        </article>
+
+        <article class="finding-card highlight">
+          <h3>Voz crítica sobre el debilitamiento del PRI</h3>
+          <p>La mención negativa de mayor peso provino de <em>GustavoRenteria</em> en X (34k seguidores; 24.7% de share of voice). Aunque reconoció el respeto hacia Rescala en el Congreso mexiquense, describió las oficinas del Comité Estatal como <em>"camposantos"</em> y cuestionó el futuro del partido <a class="ref" href="#ref8">[8]</a>.</p>
+        </article>
+
+        <article class="finding-card positive-card">
+          <h3>Presencia digital cercana y positiva</h3>
+          <p>Publicó contenido propio en Instagram y TikTok con agradecimientos vecinales <a class="ref" href="#ref9">[9]</a><a class="ref" href="#ref10">[10]</a>, vida personal (<em>"¡Domingo en familia!"</em>) <a class="ref" href="#ref11">[11]</a><a class="ref" href="#ref12">[12]</a> y mensajes motivacionales <a class="ref" href="#ref13">[13]</a><a class="ref" href="#ref14">[14]</a>, concentrando la mayoría de las menciones positivas del periodo.</p>
+        </article>
+
+        <article class="finding-card positive-card">
+          <h3>Cobertura en medios especializados</h3>
+          <p><em>Marcaje Legislativo</em> publicó su perfil como diputado del PRI por el Distrito 32 de Naucalpan <a class="ref" href="#ref15">[15]</a>, mientras que <em>alcaldesygobernadores.mx</em> lo posicionó como <em>"la apuesta del PRI en tiempos de reconstrucción"</em> <a class="ref" href="#ref16">[16]</a>, reforzando su visibilidad política.</p>
+        </article>
+      </section>
+
+      <!-- GRÁFICA 1 -->
+   <!-- GRÁFICA 2 NATIVA (SVG): SENTIMIENTO -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">Gráfica 2. Distribución de Sentimiento (29 menciones totales)</div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#0F172A;"></span> Neutral (65%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#047857;"></span> Positivo (28%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#991B1B;"></span> Negativo (7%)</div>
+          </div>
+        </div>
+
+        <svg class="chart-svg" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg">
+          <!-- Barra apilada horizontal elegante -->
+          <rect x="20" y="24" width="455" height="36" rx="8" fill="#0F172A"/>
+          <rect x="479" y="24" width="196" height="36" rx="8" fill="#047857"/>
+          <rect x="679" y="24" width="41" height="36" rx="8" fill="#991B1B"/>
+
+          <!-- Porcentajes dentro de la barra -->
+          <text x="247" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">65% Neutral (19)</text>
+          <text x="577" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">28% Positivo (8)</text>
+          <text x="699" y="47" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">7%</text>
+
+          <!-- Tarjetas resumen inferiores dentro del SVG -->
+          <rect x="20" y="84" width="220" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <circle cx="42" cy="108" r="5" fill="#0F172A"/>
+          <text x="56" y="112" font-size="12" font-weight="700" fill="#0F172A">Tono Informativo</text>
+          <text x="42" y="132" font-size="11" fill="#475569">Predomina en prensa digital</text>
+
+          <rect x="260" y="84" width="220" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <circle cx="282" cy="108" r="5" fill="#047857"/>
+          <text x="296" y="112" font-size="12" font-weight="700" fill="#047857">Repunte Positivo</text>
+          <text x="282" y="132" font-size="11" fill="#475569">Concentrado el domingo 29</text>
+
+          <rect x="500" y="84" width="220" height="66" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <circle cx="522" cy="108" r="5" fill="#991B1B"/>
+          <text x="536" y="112" font-size="12" font-weight="700" fill="#991B1B">Focos Negativos (2)</text>
+          <text x="522" y="132" font-size="11" fill="#475569">Acotados al mar 24 y mié 25</text>
+        </svg>
+      </div>
+
+      <!-- SECCIÓN 2: TENDENCIAS -->
+      <div class="section-title">
+        <div class="section-num">02</div>
+        <h2>Tendencias y Comportamiento</h2>
+      </div>
+
+      <section class="trend-list">
+        <div class="trend-item">
+          <div class="trend-dot"></div>
+          <p><strong>Pico de menciones (Miércoles 25 de noviembre):</strong> Punto más alto con <strong>9 menciones</strong> y <strong>16.7k de alcance</strong>, impulsado por versiones sobre su posible candidatura en Huixquilucan <a class="ref" href="#ref6">[6]</a><a class="ref" href="#ref7">[7]</a>, respaldo comunitario en redes <a class="ref" href="#ref9">[9]</a><a class="ref" href="#ref10">[10]</a> y la cobertura sobre la Sedatu <a class="ref" href="#ref3">[3]</a>.</p>
+        </div>
+        <div class="trend-item">
+          <div class="trend-dot"></div>
+          <p><strong>Caída de fin de semana (Sábado 28 de noviembre):</strong> Punto más bajo con <strong>1 mención</strong> y <strong>700 de alcance</strong>, acorde con la menor actividad mediática habitual de fin de semana.</p>
+        </div>
+        <div class="trend-item">
+          <div class="trend-dot"></div>
+          <p><strong>Recuperación moderada (Domingo 29 y Lunes 30):</strong> Repunte sostenido con <strong>4 menciones diarias</strong> y alcances de 3.4k y 3.2k respectivamente, impulsados por publicaciones propias <a class="ref" href="#ref11">[11]</a><a class="ref" href="#ref13">[13]</a><a class="ref" href="#ref14">[14]</a> y notas digitales <a class="ref" href="#ref15">[15]</a><a class="ref" href="#ref16">[16]</a>.</p>
+        </div>
+        <div class="trend-item">
+          <div class="trend-dot"></div>
+          <p><strong>Sentimiento predominante:</strong> De 29 menciones totales, <strong>65% fueron neutrales</strong>, <strong>28% positivas</strong> (concentradas el domingo 29) y <strong>7% negativas</strong> (martes 24 y miércoles 25).</p>
+        </div>
+      </section>
+
+      <!-- GRÁFICA 2 -->
+      <div class="sentiment-panel">
+    <h1 class="sentiment-title">Sentimiento</h1>
+
+    <!-- SUBGRÁFICA 1: POSITIVO -->
+    <div class="chart-block">
+      <svg class="chart-svg" viewBox="0 0 640 215" role="img" aria-label="Gráfica de sentimiento positivo del 02 nov al cierre">
+        <!-- Líneas horizontales de cuadrícula (0, 2, 4, 6) -->
+        <line x1="36" y1="22"  x2="624" y2="22"  stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="74"  x2="624" y2="74"  stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="126" x2="624" y2="126" stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="178" x2="624" y2="178" stroke="#CBD5E1" stroke-width="1.4"/>
+
+        <!-- Línea vertical de referencia en 22 nov -->
+        <line x1="432" y1="16" x2="432" y2="184" stroke="#E5E7EB" stroke-width="1.2"/>
+
+        <!-- Eje Y -->
+        <text x="24" y="27"  text-anchor="end" font-size="15" font-weight="500" fill="#147D4B">6</text>
+        <text x="24" y="79"  text-anchor="end" font-size="15" font-weight="500" fill="#147D4B">4</text>
+        <text x="24" y="131" text-anchor="end" font-size="15" font-weight="500" fill="#147D4B">2</text>
+        <text x="24" y="183" text-anchor="end" font-size="15" font-weight="500" fill="#147D4B">0</text>
+
+        <!-- Curva verde (Positivo) -->
+        <path fill="none" stroke="#147D4B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"
+          d="M 36,178
+             C 56,158 72,126 88,126
+             C 104,126 112,178 124,178
+             C 138,178 158,74 174,74
+             C 190,74 198,178 212,178
+             C 224,178 232,100 242,100
+             C 252,100 256,152 268,152
+             L 312,152
+             C 324,152 332,126 344,126
+             L 368,126
+             C 378,126 382,152 390,152
+             C 398,152 404,126 414,126
+             C 424,126 428,178 440,178
+             L 486,178
+             C 496,178 502,126 512,126
+             C 522,126 530,178 542,178
+             C 552,178 558,100 568,100
+             C 578,100 582,178 594,178
+             C 604,178 612,152 618,126
+             C 622,102 626,74 632,74
+             C 638,74 642,140 648,178"
+          transform="translate(-14,0) scale(0.975,1)"/>
+
+
+        <!-- Etiquetas eje X -->
+        <text x="36"  y="204" text-anchor="start"  font-size="15" font-weight="600" fill="#4B5563">02 nov</text>
+        <text x="432" y="204" text-anchor="middle" font-size="15" font-weight="600" fill="#4B5563">22 nov</text>
+      </svg>
+
+      <div class="legend-row">
+        <span class="legend-line positive"></span>
+        <span>Positivo</span>
+      </div>
+    </div>
+
+    <!-- SUBGRÁFICA 2: NEGATIVO -->
+    <div class="chart-block">
+      <svg class="chart-svg" viewBox="0 0 640 215" role="img" aria-label="Gráfica de sentimiento negativo del 02 nov al cierre">
+        <!-- Líneas horizontales de cuadrícula (0, 2, 4, 6) -->
+        <line x1="36" y1="22"  x2="624" y2="22"  stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="74"  x2="624" y2="74"  stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="126" x2="624" y2="126" stroke="#E5E7EB" stroke-width="1.2"/>
+        <line x1="36" y1="178" x2="624" y2="178" stroke="#CBD5E1" stroke-width="1.4"/>
+
+        <!-- Línea vertical de referencia en 22 nov -->
+        <line x1="432" y1="16" x2="432" y2="184" stroke="#E5E7EB" stroke-width="1.2"/>
+
+        <!-- Eje Y -->
+        <text x="24" y="27"  text-anchor="end" font-size="15" font-weight="500" fill="#9E3333">6</text>
+        <text x="24" y="79"  text-anchor="end" font-size="15" font-weight="500" fill="#9E3333">4</text>
+        <text x="24" y="131" text-anchor="end" font-size="15" font-weight="500" fill="#9E3333">2</text>
+        <text x="24" y="183" text-anchor="end" font-size="15" font-weight="500" fill="#9E3333">0</text>
+
+        <!-- Curva roja (Negativo) -->
+        <path fill="none" stroke="#9E3333" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"
+          d="M 36,152
+             C 44,152 48,178 60,178
+             L 228,178
+             C 238,178 242,152 252,152
+             C 262,152 266,178 278,178
+             L 416,178
+             C 426,178 434,74 446,74
+             C 458,74 466,178 482,178
+             C 492,178 496,152 508,152
+             L 538,152
+             C 548,152 554,178 566,178
+             L 624,178"/>
+
+        <!-- Etiquetas eje X -->
+        <text x="36"  y="204" text-anchor="start"  font-size="15" font-weight="600" fill="#4B5563">02 nov</text>
+        <text x="432" y="204" text-anchor="middle" font-size="15" font-weight="600" fill="#4B5563">22 nov</text>
+      </svg>
+
+      <div class="legend-row">
+        <span class="legend-line negative"></span>
+        <span>Negativo</span>
+      </div>
+    </div>
+  </div>
+
+      <!-- TABLA SHARE OF VOICE -->
+      <div class="section-title">
+        <div class="section-num">03</div>
+        <h2>Concentración de Alcance (Share of Voice)</h2>
+      </div>
+
+      <table class="sov-table">
+        <thead>
+          <tr>
+            <th>Emisor / Medio</th>
+            <th>Plataforma</th>
+            <th>Alcance</th>
+            <th>Share of Voice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GustavoRenteria</strong></td>
+            <td>X (Twitter)</td>
+            <td>12.2k</td>
+            <td><span class="bar-wrap"><span class="bar-fill" style="width: 100%;"></span></span><strong>24.7%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Observatorio Legislativo</strong></td>
+            <td>Facebook</td>
+            <td>5.6k</td>
+            <td><span class="bar-wrap"><span class="bar-fill" style="width: 46%;"></span></span><strong>11.3%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Comunicación XXI</strong></td>
+            <td>Digital</td>
+            <td>4.7k</td>
+            <td><span class="bar-wrap"><span class="bar-fill" style="width: 39%;"></span></span><strong>9.6%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="footer">
+      <span>Análisis de Conversación Digital · Elías Rescala Jiménez</span>
+    </footer>
+  </div>
+
+</body>
+</html>

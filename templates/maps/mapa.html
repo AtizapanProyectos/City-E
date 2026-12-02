@@ -286,7 +286,7 @@
         <div id="mapa-naucalpan"></div>
     </div>
 
-    <!-- ============ MODAL · PRINCIPALES HALLAZGOS (PDF) ============ -->
+    <!-- ============ MODAL · PRINCIPALES HALLAZGOS (HTML) ============ -->
     <div id="modal-hallazgos" class="modal-overlay">
         <div class="modal-content" style="max-width: 1120px; height: 88vh; display: flex; flex-direction: column;">
             <span class="close-modal" onclick="cerrarModalHallazgos()" role="button" aria-label="Cerrar">&times;</span>
@@ -294,7 +294,7 @@
                 <span style="color: var(--navy-primary);">●</span> Principales Hallazgos · Escucha Social
             </h2>
             <div class="visor-hallazgos-wrap">
-               <iframe id="visor-archivo-hallazgos" src="{% static 'data/principales_hallazgos.pdf' %}#toolbar=0&navpanes=0&view=FitH" title="Principales Hallazgos"></iframe>
+               <iframe id="visor-archivo-hallazgos" src="{% static 'data/principales_hallazgos.html' %}" title="Principales Hallazgos" sandbox="" referrerpolicy="no-referrer" loading="lazy"></iframe>
             </div>
         </div>
     </div>
