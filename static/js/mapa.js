@@ -1323,21 +1323,11 @@ function renderizarVistaComparativa(metrica) {
     if (chartEscuchaComp) chartEscuchaComp.destroy();
     const ctx = document.getElementById('chart-escucha-comp').getContext('2d');
     
-    const grad1 = ctx.createLinearGradient(0, 0, 300, 0); 
-    grad1.addColorStop(0, '#B00A16'); 
-    grad1.addColorStop(1, '#15803D');
-    
-    const grad2 = ctx.createLinearGradient(0, 0, 300, 0); 
-    grad2.addColorStop(0, '#00381C'); 
-    grad2.addColorStop(1, '#00552B');
-    
-    const grad3 = ctx.createLinearGradient(0, 0, 300, 0); 
-    grad3.addColorStop(0, '#333333'); 
-    grad3.addColorStop(1, '#555555');
-
-    document.getElementById('dot-cand1').style.background = '#15803D';
-    document.getElementById('dot-cand2').style.background = '#00552B';
-    document.getElementById('dot-cand3').style.background = '#555555';
+    // Fixed series order: Elías (PRI), Isaac (Morena), Rubén (PAN).
+    const coloresEscucha = ['#E11020', '#881337', '#1D4ED8'];
+    coloresEscucha.forEach((color, index) => {
+        document.getElementById(`dot-cand${index + 1}`).style.background = color;
+    });
     
     const maxValor = Math.max(v1, v2, v3);
     const lideres = [];
@@ -1351,7 +1341,7 @@ function renderizarVistaComparativa(metrica) {
             labels: [limpiarNombre(c1.candidato), limpiarNombre(c2.candidato), limpiarNombre(c3.candidato)],
             datasets: [{
                 data: [v1, v2, v3],
-                backgroundColor: [grad1, grad2, grad3],
+                backgroundColor: coloresEscucha,
                 borderColor: [lideres.includes(c1.candidato)?colorOro:'transparent', lideres.includes(c2.candidato)?colorOro:'transparent', lideres.includes(c3.candidato)?colorOro:'transparent'],
                 borderWidth: [lideres.includes(c1.candidato)?2.5:0, lideres.includes(c2.candidato)?2.5:0, lideres.includes(c3.candidato)?2.5:0],
                 borderRadius: 6, 
